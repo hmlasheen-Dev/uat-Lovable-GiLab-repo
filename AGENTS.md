@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## UAT Portal
+- Demo content lives only in src/lib/demo-data.ts and is labelled "Demo data" in the header; why: no database yet, and demo must never look like production.
+- Shared UI building blocks live in src/components/app/ui-kit.tsx; why: consistent pages.
+- Test status colours use tokens pass/fail/blocked/notrun in src/styles.css; why: one accessible palette everywhere.
+- Disabled buttons mark features not built yet; never fake their behaviour.
