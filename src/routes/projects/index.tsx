@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Plus, Users, Bug, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PageHeader, ExecutionBar, StatusBadge } from "@/components/app/ui-kit";
+import { PageHeader, ExecutionBar, StatusBadge, BrandMark } from "@/components/app/ui-kit";
+import { useBranding } from "@/lib/branding-store";
 import { projects, total, executed, pct, formatDate } from "@/lib/demo-data";
 
 export const Route = createFileRoute("/projects/")({
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/projects/")({
 });
 
 function ProjectsPage() {
+  const { getClient } = useBranding();
   return (
     <>
       <PageHeader
@@ -38,7 +40,7 @@ function ProjectsPage() {
             >
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
                 <div className="min-w-0">
-                  <div className="truncate text-xs font-medium uppercase tracking-wide text-muted-foreground">{p.client}</div>
+                  <ClientLine name={getClient(p.clientId)?.name ?? p.client} client={getClient(p.clientId)} />
                   <h2 className="mt-1 text-base font-semibold leading-snug group-hover:text-primary">{p.name}</h2>
                 </div>
                 <StatusBadge status={p.status} />
@@ -58,5 +60,14 @@ function ProjectsPage() {
         })}
       </div>
     </>
+  );
+}
+
+function ClientLine({ name, client }: { name: string; client: ReturnType<ReturnType<typeof useBranding>["getClient"]> }) {
+  return (
+    <div className="flex min-w-0 items-center gap-2">
+      {client && <BrandMark name={client.name} initials={client.initials} logoUrl={client.logoUrl} color={client.primary} size="sm" />}
+      <span className="truncate text-xs font-medium uppercase tracking-wide text-muted-foreground">{name}</span>
+    </div>
   );
 }

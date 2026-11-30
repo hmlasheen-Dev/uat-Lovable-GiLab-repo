@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Check, ChevronLeft, Download, UserPlus } from "lucide-react";
+import { Check, ChevronLeft, Download, UserPlus, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader, Panel, ExecutionBar, ExecutionLegend, StatusBadge, StatCard } from "@/components/app/ui-kit";
 import { getProject, total, executed, pct, formatDate } from "@/lib/demo-data";
@@ -50,6 +50,7 @@ function ProjectOverview() {
         description={`${formatDate(p.startDate)} – ${formatDate(p.endDate)} · Owner: ${p.owner}`}
         actions={
           <>
+            <Button variant="outline" asChild><Link to="/portal/$projectId" params={{ projectId: p.id }}><ExternalLink /> Tester portal</Link></Button>
             <Button variant="outline" disabled title="Coming in a later step"><UserPlus /> Invite testers</Button>
             <Button variant="outline" disabled title="Coming in a later step"><Download /> Export report</Button>
           </>

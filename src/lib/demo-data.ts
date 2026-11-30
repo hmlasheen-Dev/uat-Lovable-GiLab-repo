@@ -13,6 +13,7 @@ export interface Project {
   id: string;
   name: string;
   client: string;
+  clientId?: string;
   owner: string;
   status: ProjectStatus;
   startDate: string;
@@ -34,6 +35,7 @@ export const projects: Project[] = [
     id: "sap-finance-acme",
     name: "SAP S/4HANA Finance Rollout",
     client: "Acme Logistics",
+    clientId: "acme",
     owner: "Sara Haddad",
     status: "In progress",
     startDate: "2026-11-09",
@@ -71,6 +73,7 @@ export const projects: Project[] = [
     id: "salesforce-cpq-brightway",
     name: "Salesforce CPQ Upgrade",
     client: "Brightway Insurance",
+    clientId: "brightway",
     owner: "Daniel Reyes",
     status: "Sign-off",
     startDate: "2026-10-20",
@@ -84,6 +87,7 @@ export const projects: Project[] = [
     id: "hr-portal-meridian",
     name: "Employee Self-Service Portal",
     client: "Meridian Health",
+    clientId: "meridian",
     owner: "Sara Haddad",
     status: "In progress",
     startDate: "2026-11-16",
@@ -97,6 +101,7 @@ export const projects: Project[] = [
     id: "wms-northstar",
     name: "Warehouse Management Go-Live",
     client: "Northstar Retail",
+    clientId: "northstar",
     owner: "Aisha Bello",
     status: "Planning",
     startDate: "2026-12-07",
@@ -110,6 +115,7 @@ export const projects: Project[] = [
     id: "dynamics-crm-orion",
     name: "Dynamics 365 CRM Migration",
     client: "Orion Energy",
+    clientId: "orion",
     owner: "Daniel Reyes",
     status: "Closed",
     startDate: "2026-08-03",
@@ -135,3 +141,45 @@ export const pct = (n: number, d: number) => (d === 0 ? 0 : Math.round((n / d) *
 export const getProject = (id: string) => projects.find((p) => p.id === id);
 export const formatDate = (iso: string) =>
   new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+// ---- Branding (demo) ----
+export interface Branding { name: string; logoUrl?: string; initials: string; primary: string; secondary: string }
+export interface Client {
+  id: string; name: string; initials: string; logoUrl?: string; industry: string;
+  contactName: string; contactEmail: string; contactPhone: string;
+  brandingEnabled: boolean; primary: string; secondary: string;
+}
+export type BrandingSource = "client" | "organization" | "default";
+
+export const defaultBranding: Branding = { name: "UAT Portal", initials: "UP", primary: "#3b3fb4", secondary: "#eef0fb" };
+
+export const organizationBranding: Branding & { configured: boolean } = {
+  name: "Northwind Consulting", initials: "NC", primary: "#1f5f8b", secondary: "#e8f1f7", configured: true,
+};
+
+export const clients: Client[] = [
+  { id: "acme", name: "Acme Logistics", initials: "AL", industry: "Logistics", contactName: "Hannah Weber", contactEmail: "h.weber@acme-logistics.example", contactPhone: "+49 30 5550 1820", brandingEnabled: true, primary: "#c2410c", secondary: "#fff1e8" },
+  { id: "brightway", name: "Brightway Insurance", initials: "BI", industry: "Insurance", contactName: "Marcus Lee", contactEmail: "marcus.lee@brightway.example", contactPhone: "+1 312 555 0147", brandingEnabled: true, primary: "#0f766e", secondary: "#e6f5f3" },
+  { id: "meridian", name: "Meridian Health", initials: "MH", industry: "Healthcare", contactName: "Dr. Fatima Khan", contactEmail: "f.khan@meridianhealth.example", contactPhone: "+44 20 7946 0321", brandingEnabled: false, primary: "#7c3aed", secondary: "#f3edff" },
+  { id: "northstar", name: "Northstar Retail", initials: "NR", industry: "Retail", contactName: "Tom Andersson", contactEmail: "tom.andersson@northstar.example", contactPhone: "+46 8 555 019 22", brandingEnabled: false, primary: "#1d4ed8", secondary: "#e8efff" },
+  { id: "orion", name: "Orion Energy", initials: "OE", industry: "Energy", contactName: "Layla Mansour", contactEmail: "l.mansour@orion-energy.example", contactPhone: "+971 4 555 0198", brandingEnabled: true, primary: "#b45309", secondary: "#fdf3e3" },
+];
+
+/** Client branding when enabled, else organization branding when configured, else UAT Portal default. */
+export function resolveBranding(
+  client: Client | undefined,
+  org: Branding & { configured: boolean },
+): Branding & { source: BrandingSource } {
+  if (client?.brandingEnabled) {
+    const { name, initials, primary, secondary } = client;
+    return { name, initials, primary, secondary, ...(client.logoUrl ? { logoUrl: client.logoUrl } : {}), source: "client" };
+  }
+  if (org.configured) {
+    const { configured: _c, ...rest } = org;
+    return { ...rest, source: "organization" };
+  }
+  return { ...defaultBranding, source: "default" };
+}
+
+export const initialsOf = (name: string) =>
+  name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? "").join("") || "?";

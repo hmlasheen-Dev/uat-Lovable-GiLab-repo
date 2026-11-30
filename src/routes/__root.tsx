@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -13,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppShell } from "../components/app/app-shell";
+import { BrandingProvider } from "../lib/branding-store";
 
 function NotFoundComponent() {
   return (
@@ -127,13 +129,19 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // Guest tester portal renders without the internal sidebar and admin header.
+  const isPortal = useRouterState({ select: (r) => r.location.pathname.startsWith("/portal/") });
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AppShell>
-        <Outlet />
-      </AppShell>
+      <BrandingProvider>
+        {isPortal ? <Outlet /> : (
+          <AppShell>
+            <Outlet />
+          </AppShell>
+        )}
+      </BrandingProvider>
     </QueryClientProvider>
   );
 }

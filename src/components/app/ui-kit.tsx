@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { type Counts, type ExecStatus, type ProjectStatus, type Severity, total, pct } from "@/lib/demo-data";
 
 export function PageHeader({ title, description, actions, eyebrow }: { title: string; description?: string; actions?: ReactNode; eyebrow?: ReactNode }) {
@@ -126,5 +128,76 @@ export function ComingNext({ title, description, points }: { title: string; desc
         </ul>
       </Panel>
     </>
+  );
+}
+
+/** Logo image when present, otherwise an initials monogram in the brand colour. */
+export function BrandMark({ name, initials, logoUrl, color, size = "md" }: { name: string; initials: string; logoUrl?: string | undefined; color: string; size?: "sm" | "md" | "lg" }) {
+  const dim = { sm: "size-6 text-[10px]", md: "size-9 text-xs", lg: "size-14 text-base" }[size];
+  if (logoUrl) return <img src={logoUrl} alt={`${name} logo`} className={cn("shrink-0 rounded-md border bg-card object-contain", dim)} />;
+  return (
+    <span aria-label={`${name} logo`} role="img" className={cn("inline-flex shrink-0 items-center justify-center rounded-md font-semibold text-white", dim)} style={{ backgroundColor: color }}>
+      {initials}
+    </span>
+  );
+}
+
+export function ColorField({ label, value, onChange, disabled }: { label: string; value: string; onChange: (v: string) => void; disabled?: boolean }) {
+  return (
+    <label className="block text-sm">
+      <span className="font-medium">{label}</span>
+      <span className="mt-1.5 flex items-center gap-2">
+        <input type="color" value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} aria-label={label} className="h-9 w-12 shrink-0 cursor-pointer rounded-md border bg-card p-1 disabled:opacity-50" />
+        <input type="text" value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} className="h-9 w-full min-w-0 rounded-md border bg-card px-3 font-mono text-xs disabled:opacity-50" />
+      </span>
+    </label>
+  );
+}
+
+/** Miniature of what a guest tester sees with the given branding. */
+export function PortalPreview({ brand, sourceLabel }: { brand: { name: string; initials: string; logoUrl?: string | undefined; primary: string; secondary: string }; sourceLabel: string }) {
+  return (
+    <div className="overflow-hidden rounded-lg border bg-background">
+      <div className="flex items-center gap-2 border-b bg-card px-3 py-2">
+        <BrandMark name={brand.name} initials={brand.initials} logoUrl={brand.logoUrl} color={brand.primary} size="sm" />
+        <span className="truncate text-xs font-semibold">{brand.name}</span>
+        <span className="ml-auto text-[10px] text-muted-foreground">Tester portal</span>
+      </div>
+      <div className="space-y-2 p-3" style={{ backgroundColor: brand.secondary }}>
+        <div className="text-xs font-semibold">Test 3 of 12 · Post a vendor invoice</div>
+        <div className="h-1.5 overflow-hidden rounded-full bg-white/70"><div className="h-full w-1/4" style={{ backgroundColor: brand.primary }} /></div>
+        <div className="flex gap-1.5">
+          <span className="rounded px-2 py-1 text-[10px] font-medium text-white" style={{ backgroundColor: brand.primary }}>Pass</span>
+          <span className="rounded bg-white px-2 py-1 text-[10px] font-medium">Fail</span>
+          <span className="rounded bg-white px-2 py-1 text-[10px] font-medium">Blocked</span>
+        </div>
+      </div>
+      <div className="border-t bg-card px-3 py-1.5 text-[10px] text-muted-foreground">Branding: {sourceLabel}</div>
+    </div>
+  );
+}
+
+export const brandingSourceLabel = { client: "Client branding", organization: "Inherited from organization", default: "UAT Portal default" } as const;
+
+/** Small file picker that shows the chosen logo for this session only. */
+export function LogoPicker({ onPick, onClear, hasLogo }: { onPick: (url: string) => void; onClear: () => void; hasLogo: boolean }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      <label className="inline-flex cursor-pointer items-center rounded-md border bg-card px-3 py-1.5 font-medium hover:bg-muted">
+        Choose logo
+        <input type="file" accept="image/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) onPick(URL.createObjectURL(f)); }} />
+      </label>
+      {hasLogo && <button type="button" onClick={onClear} className="text-muted-foreground hover:text-foreground">Remove</button>}
+      <span className="text-xs text-muted-foreground">Preview only — not uploaded or saved.</span>
+    </div>
+  );
+}
+
+export function TextField({ id, label, value, onChange, type = "text", required }: { id: string; label: string; value: string; onChange: (v: string) => void; type?: string; required?: boolean }) {
+  return (
+    <div className="space-y-1.5">
+      <Label htmlFor={id}>{label}</Label>
+      <Input id={id} type={type} value={value} required={required} onChange={(e) => onChange(e.target.value)} />
+    </div>
   );
 }

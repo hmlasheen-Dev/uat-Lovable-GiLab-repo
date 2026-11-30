@@ -15,6 +15,9 @@ import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TestCasesRouteImport } from './routes/test-cases'
 import { Route as TestersRouteImport } from './routes/testers'
+import { Route as ClientsIndexRouteImport } from './routes/clients/index'
+import { Route as ClientsClientIdRouteImport } from './routes/clients/$clientId'
+import { Route as PortalProjectIdRouteImport } from './routes/portal/$projectId'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as ProjectsProjectIdRouteImport } from './routes/projects/$projectId'
 
@@ -48,6 +51,21 @@ const TestersRoute = TestersRouteImport.update({
   path: '/testers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClientsIndexRoute = ClientsIndexRouteImport.update({
+  id: '/clients/',
+  path: '/clients/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientsClientIdRoute = ClientsClientIdRouteImport.update({
+  id: '/clients/$clientId',
+  path: '/clients/$clientId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalProjectIdRoute = PortalProjectIdRouteImport.update({
+  id: '/portal/$projectId',
+  path: '/portal/$projectId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   id: '/projects/',
   path: '/projects/',
@@ -66,7 +84,10 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/test-cases': typeof TestCasesRoute
   '/testers': typeof TestersRoute
+  '/clients/$clientId': typeof ClientsClientIdRoute
+  '/portal/$projectId': typeof PortalProjectIdRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/clients/': typeof ClientsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -76,7 +97,10 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/test-cases': typeof TestCasesRoute
   '/testers': typeof TestersRoute
+  '/clients/$clientId': typeof ClientsClientIdRoute
+  '/portal/$projectId': typeof PortalProjectIdRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/clients': typeof ClientsIndexRoute
   '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
@@ -87,7 +111,10 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/test-cases': typeof TestCasesRoute
   '/testers': typeof TestersRoute
+  '/clients/$clientId': typeof ClientsClientIdRoute
+  '/portal/$projectId': typeof PortalProjectIdRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/clients/': typeof ClientsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
@@ -99,7 +126,10 @@ export interface FileRouteTypes {
     | '/settings'
     | '/test-cases'
     | '/testers'
+    | '/clients/$clientId'
+    | '/portal/$projectId'
     | '/projects/$projectId'
+    | '/clients/'
     | '/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -109,7 +139,10 @@ export interface FileRouteTypes {
     | '/settings'
     | '/test-cases'
     | '/testers'
+    | '/clients/$clientId'
+    | '/portal/$projectId'
     | '/projects/$projectId'
+    | '/clients'
     | '/projects'
   id:
     | '__root__'
@@ -119,7 +152,10 @@ export interface FileRouteTypes {
     | '/settings'
     | '/test-cases'
     | '/testers'
+    | '/clients/$clientId'
+    | '/portal/$projectId'
     | '/projects/$projectId'
+    | '/clients/'
     | '/projects/'
   fileRoutesById: FileRoutesById
 }
@@ -130,7 +166,10 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   TestCasesRoute: typeof TestCasesRoute
   TestersRoute: typeof TestersRoute
+  ClientsClientIdRoute: typeof ClientsClientIdRoute
+  PortalProjectIdRoute: typeof PortalProjectIdRoute
   ProjectsProjectIdRoute: typeof ProjectsProjectIdRoute
+  ClientsIndexRoute: typeof ClientsIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
 
@@ -178,6 +217,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clients/': {
+      id: '/clients/'
+      path: '/clients'
+      fullPath: '/clients/'
+      preLoaderRoute: typeof ClientsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clients/$clientId': {
+      id: '/clients/$clientId'
+      path: '/clients/$clientId'
+      fullPath: '/clients/$clientId'
+      preLoaderRoute: typeof ClientsClientIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portal/$projectId': {
+      id: '/portal/$projectId'
+      path: '/portal/$projectId'
+      fullPath: '/portal/$projectId'
+      preLoaderRoute: typeof PortalProjectIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/': {
       id: '/projects/'
       path: '/projects'
@@ -202,7 +262,10 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   TestCasesRoute: TestCasesRoute,
   TestersRoute: TestersRoute,
+  ClientsClientIdRoute: ClientsClientIdRoute,
+  PortalProjectIdRoute: PortalProjectIdRoute,
   ProjectsProjectIdRoute: ProjectsProjectIdRoute,
+  ClientsIndexRoute: ClientsIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport

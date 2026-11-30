@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  LayoutDashboard, FolderKanban, ListChecks, Users, Bug, FileBarChart, Settings, Search, Bell, CheckCircle2,
+  LayoutDashboard, FolderKanban, ListChecks, Users, Bug, FileBarChart, Settings, Building2, Search, Bell, CheckCircle2,
 } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarHeader,
@@ -12,6 +12,7 @@ import { currentUser, organization } from "@/lib/demo-data";
 const nav = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
   { title: "Projects", url: "/projects", icon: FolderKanban },
+  { title: "Clients", url: "/clients", icon: Building2 },
   { title: "Test Cases", url: "/test-cases", icon: ListChecks },
   { title: "Testers", url: "/testers", icon: Users },
   { title: "Defects", url: "/defects", icon: Bug },
