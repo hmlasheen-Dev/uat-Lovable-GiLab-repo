@@ -183,3 +183,30 @@ export function resolveBranding(
 
 export const initialsOf = (name: string) =>
   name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? "").join("") || "?";
+
+// ---- Test cases (demo) ----
+// Each case carries an explicit projectId (maps to test_cases.project_id later). Never fall back to another project's cases.
+export interface TestCase {
+  id: string; projectId: string; code: string; title: string; suite: string;
+  steps: string[]; expectedResult: string;
+}
+
+export const testCases: TestCase[] = [
+  { id: "tc-sap-p2p-012", projectId: "sap-finance-acme", code: "P2P-012", suite: "Procure to Pay", title: "Post a vendor invoice",
+    steps: ["Open the supplier invoice inbox and select invoice INV-88231.", "Check that the purchase order and goods receipt are linked.", "Click Post and note the document number shown."],
+    expectedResult: "The invoice posts without errors and a document number starting with 51 appears." },
+  { id: "tc-sap-o2c-022", projectId: "sap-finance-acme", code: "O2C-022", suite: "Order to Cash", title: "Apply an incoming customer payment",
+    steps: ["Open Incoming Payments and search for customer C-10442.", "Select the open invoice for 12,400.00 EUR.", "Apply the bank receipt and save."],
+    expectedResult: "The invoice shows as cleared and the customer balance drops to zero." },
+  { id: "tc-cpq-q-004", projectId: "salesforce-cpq-brightway", code: "CPQ-004", suite: "Quoting", title: "Create a renewal quote with a discount",
+    steps: ["Open the opportunity “Harbor Freight – Fleet Renewal”.", "Click New Quote and add the Commercial Auto product.", "Apply a 10% discount and click Calculate."],
+    expectedResult: "The quote total updates and the discount needs no extra approval because it is under 15%." },
+  { id: "tc-ess-008", projectId: "hr-portal-meridian", code: "ESS-008", suite: "Leave", title: "Submit a leave request",
+    steps: ["Sign in to the employee portal and open Time Off.", "Choose Annual Leave for 15–17 December.", "Add a short note and click Submit."],
+    expectedResult: "The request appears as Pending and your remaining balance shows 3 days less." },
+  { id: "tc-ess-011", projectId: "hr-portal-meridian", code: "ESS-011", suite: "Profile", title: "Update your home address",
+    steps: ["Open My Profile and click Edit next to Address.", "Enter a new address and click Save."],
+    expectedResult: "The new address is shown and a confirmation message appears." },
+];
+
+export const getProjectTestCases = (projectId: string) => testCases.filter((t) => t.projectId === projectId);
