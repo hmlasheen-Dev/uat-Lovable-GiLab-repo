@@ -36,3 +36,12 @@ use the editor.
 - Disabled buttons mark features not built yet; never fake their behaviour.
 - Project list search, status, client and view state live in URL search parameters and use src/lib/project-filters.ts for both views; why: navigation preserves filters and results stay consistent.
 - Demo test cases carry explicit projectId foreign-key equivalents and portals resolve only by that ID; why: prevent cross-project content and prepare relational mapping.
+
+## Database development
+- GitLab is the authoritative source of truth for schema changes; preserve remotes, branches and existing CI/CD configuration so changes remain reviewable.
+- Never expose service-role or secret keys in browser code; they bypass normal data access controls.
+- Never bypass RLS for convenience; it is the tenant and client authorization boundary.
+- Represent every schema change with a reviewed, timestamped migration managed through Lovable's migration tool; applied migrations are immutable and corrections use forward migrations.
+- Never make unreviewed production schema changes; test in development and obtain separate production approval before deployment.
+- Keep Supabase configuration minimal and credential-free; environment-specific linkage and secrets stay outside GitLab.
+- Preserve existing frontend functionality and demo data until replacement is explicitly approved; scaffolding does not authorize tables, RLS, authentication or settings changes.
