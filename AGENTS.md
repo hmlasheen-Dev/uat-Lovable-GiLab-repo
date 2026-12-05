@@ -34,3 +34,5 @@ use the editor.
 - Shared UI building blocks live in src/components/app/ui-kit.tsx; why: consistent pages.
 - Test status colours use tokens pass/fail/blocked/notrun in src/styles.css; why: one accessible palette everywhere.
 - Disabled buttons mark features not built yet; never fake their behaviour.
+- Project list search, status, client and view state live in URL search parameters and use src/lib/project-filters.ts for both views; why: navigation preserves filters and results stay consistent.
+- Demo test cases carry explicit projectId foreign-key equivalents and portals resolve only by that ID; why: prevent cross-project content and prepare relational mapping.

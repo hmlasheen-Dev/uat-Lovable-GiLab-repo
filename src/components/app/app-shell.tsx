@@ -77,7 +77,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <div className="flex min-h-screen w-full">
         <AppSidebar />
-        <SidebarInset className="bg-background">
+        <SidebarInset className="min-w-0 bg-background">
           <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b bg-background/85 px-3 backdrop-blur sm:px-5">
             <SidebarTrigger aria-label="Toggle navigation" />
             <div className="relative hidden max-w-sm flex-1 md:block">

@@ -1,8 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { Check, X, Ban, ImagePlus } from "lucide-react";
+import { Check, X, Ban, ImagePlus, ClipboardList } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/app/ui-kit";
 import { useBranding } from "@/lib/branding-store";
-import { getProject, resolveBranding } from "@/lib/demo-data";
+import { getProject, getProjectTestCases, resolveBranding } from "@/lib/demo-data";
 
 // Guest tester view: no sidebar, settings or branding controls are rendered here.
 export const Route = createFileRoute("/portal/$projectId")({
@@ -27,15 +28,10 @@ export const Route = createFileRoute("/portal/$projectId")({
   component: TesterPortal,
 });
 
-const steps = [
-  "Open the supplier invoice inbox and select invoice INV-88231.",
-  "Check that the purchase order and goods receipt are linked.",
-  "Click Post and note the document number shown.",
-];
-
 function TesterPortal() {
   const { project } = Route.useLoaderData();
   const { getClient, org } = useBranding();
+  const cases = getProjectTestCases(project.id);
   const brand = resolveBranding(getClient(project.clientId), org);
 
   return (
@@ -51,33 +47,38 @@ function TesterPortal() {
         </div>
       </header>
       <main className="mx-auto max-w-3xl space-y-4 px-4 py-6">
-        <div>
-          <div className="flex justify-between text-sm"><span className="font-medium">Test 3 of 12</span><span className="text-muted-foreground">25% done</span></div>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/70"><div className="h-full w-1/4 bg-primary" /></div>
-        </div>
-        <section className="rounded-xl border bg-card p-5 shadow-card">
-          <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">P2P-012</div>
-          <h1 className="mt-1 text-xl font-semibold">Post a vendor invoice</h1>
+        {cases.length === 0 ? (
+          <div className="py-16 text-center">
+            <ClipboardList className="mx-auto mb-4 size-8 text-muted-foreground" />
+            <h1 className="text-xl font-semibold">{project.name}</h1>
+            <p className="mt-3 text-sm text-muted-foreground">No test cases have been added to this project yet.</p>
+          </div>
+        ) : <>
+          <div className="flex justify-between text-sm"><span className="font-medium">{cases.length} {cases.length === 1 ? "test case" : "test cases"}</span><span className="text-muted-foreground">Not run</span></div>
+          {cases.map((testCase) => <section key={testCase.id} className="rounded-xl border bg-card p-5 shadow-card">
+          <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{testCase.code}</div>
+          <h1 className="mt-1 text-xl font-semibold">{testCase.title}</h1>
           <h2 className="mt-5 text-sm font-semibold">What to do</h2>
           <ol className="mt-2 space-y-2 text-sm">
-            {steps.map((s, i) => (
+            {testCase.steps.map((s, i) => (
               <li key={s} className="flex gap-3"><span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{i + 1}</span><span className="pt-0.5">{s}</span></li>
             ))}
           </ol>
           <h2 className="mt-5 text-sm font-semibold">What should happen</h2>
-          <p className="mt-1 text-sm text-muted-foreground">The invoice posts without errors and a document number starting with 51 appears.</p>
+          <p className="mt-1 text-sm text-muted-foreground">{testCase.expectedResult}</p>
           <div className="mt-5 rounded-lg border border-dashed p-4 text-center text-sm text-muted-foreground">
             <ImagePlus className="mx-auto size-5" />
             <div className="mt-1">Screenshot upload comes in a later step</div>
           </div>
           <textarea disabled placeholder="Comments (coming in a later step)" className="mt-3 h-20 w-full rounded-md border bg-muted/40 p-3 text-sm" />
           <div className="mt-4 grid grid-cols-3 gap-2">
-            <button disabled title="Recording results comes in a later step" className="flex items-center justify-center gap-1.5 rounded-md bg-pass px-3 py-2.5 text-sm font-medium text-white opacity-60"><Check className="size-4" />Pass</button>
-            <button disabled title="Recording results comes in a later step" className="flex items-center justify-center gap-1.5 rounded-md bg-fail px-3 py-2.5 text-sm font-medium text-white opacity-60"><X className="size-4" />Fail</button>
-            <button disabled title="Recording results comes in a later step" className="flex items-center justify-center gap-1.5 rounded-md bg-blocked px-3 py-2.5 text-sm font-medium text-white opacity-60"><Ban className="size-4" />Blocked</button>
+            <Button disabled title="Recording results comes in a later step" className="flex items-center justify-center gap-1.5 rounded-md bg-pass px-3 py-2.5 text-sm font-medium text-primary-foreground"><Check className="size-4" />Pass</Button>
+            <Button disabled title="Recording results comes in a later step" className="flex items-center justify-center gap-1.5 rounded-md bg-fail px-3 py-2.5 text-sm font-medium text-primary-foreground"><X className="size-4" />Fail</Button>
+            <Button disabled title="Recording results comes in a later step" className="flex items-center justify-center gap-1.5 rounded-md bg-blocked px-3 py-2.5 text-sm font-medium text-primary-foreground"><Ban className="size-4" />Blocked</Button>
           </div>
           <p className="mt-2 text-center text-xs text-muted-foreground">Saving results is not available yet in this demo.</p>
-        </section>
+        </section>)}
+        </>}
       </main>
     </div>
   );
