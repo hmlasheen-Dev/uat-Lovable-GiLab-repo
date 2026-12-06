@@ -30,3 +30,33 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment and local credentials
+.env.*
+!.env.example
+!.env.*.example
+.dev.vars.*
+*.pem
+*.key
+*.p12
+*.pfx
+.pgpass
+.supabase/
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+supabase/.env*
+supabase/.cache/
+
+# Real-data backups and dumps (SQL migrations are not ignored)
+*.dump
+*.backup
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+*.sql.zip
+backups/
+dumps/
+supabase/backups/
+supabase/dumps/
