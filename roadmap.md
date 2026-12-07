@@ -8,3 +8,5 @@
 - [ ] Repository ignore safeguards — blocked: platform protects .gitignore; owner must apply documented rules in GitLab
 - [ ] supabase/migrations/README.md — blocked: platform protects migration directory; owner must add documented conventions in GitLab
 - [x] Regression verification and scaffolding implementation report
+- [x] Migration 001 identity/tenancy SQL prepared and locally verified — not applied to hosted Supabase
+- [ ] Apply Migration 001 to uat-portal-dev — blocked: separate explicit owner approval required

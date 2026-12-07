@@ -1,6 +1,6 @@
 # Migration conventions
 
-No SQL schema migrations exist yet. This document establishes conventions only; it is not an executable migration. It is the content intended for `supabase/migrations/README.md`, which Lovable's file protection prevented creating.
+No SQL schema migrations have been applied. Migration 001 has a prepared, unapplied review copy under `docs/database/migration-001/`; Lovable's migration tool must create the canonical migration after separate application approval. This document establishes conventions and is the content intended for `supabase/migrations/README.md`.
 
 - Name each SQL migration `YYYYMMDDHHMMSS_short_snake_case_description.sql`, using a unique UTC creation timestamp. `20300101090000_create_example.sql` is an illustration, not a file to create.
 - Use one logical schema change per migration. Include its required grants, constraints, indexes and policies rather than leaving a table insecure between deployments.
