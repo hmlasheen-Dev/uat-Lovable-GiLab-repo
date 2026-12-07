@@ -263,8 +263,8 @@ set search_path = ''
 as $$
 begin
   if tg_op = 'UPDATE'
-     and (new.organization_id <> old.organization_id or new.user_id <> old.user_id) then
-    raise exception 'Membership organization and user cannot be changed' using errcode = '42501';
+     and (new.id <> old.id or new.organization_id <> old.organization_id or new.user_id <> old.user_id) then
+    raise exception 'Membership ID, organization and user cannot be changed' using errcode = '42501';
   end if;
 
   if old.role = 'owner' and old.status = 'active'
