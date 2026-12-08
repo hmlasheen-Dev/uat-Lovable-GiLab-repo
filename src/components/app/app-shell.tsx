@@ -1,11 +1,31 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  LayoutDashboard, FolderKanban, ListChecks, Users, Bug, FileBarChart, Settings, Building2, Search, Bell, CheckCircle2,
+  LayoutDashboard,
+  FolderKanban,
+  ListChecks,
+  Users,
+  Bug,
+  FileBarChart,
+  Settings,
+  Building2,
+  Search,
+  Bell,
+  CheckCircle2,
 } from "lucide-react";
 import {
-  Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarHeader,
-  SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { currentUser, organization } from "@/lib/demo-data";
 
@@ -55,7 +75,11 @@ function AppSidebar() {
       <SidebarFooter className="border-t border-sidebar-border">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild isActive={active("/settings")} tooltip="Organization Settings">
+            <SidebarMenuButton
+              asChild
+              isActive={active("/settings")}
+              tooltip="Organization Settings"
+            >
               <Link to="/settings">
                 <Settings />
                 <span>Organization Settings</span>
@@ -93,7 +117,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span className="rounded-full border border-blocked/40 bg-blocked-soft px-2.5 py-0.5 text-xs font-medium text-blocked-foreground">
                 Demo data
               </span>
-              <button aria-label="Notifications" className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground">
+              <button
+                aria-label="Notifications"
+                className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
                 <Bell className="size-4" />
               </button>
               <div className="flex items-center gap-2">
@@ -107,7 +134,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               </div>
             </div>
           </header>
-          <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+          <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            {children}
+          </main>
         </SidebarInset>
       </div>
     </SidebarProvider>

@@ -85,10 +85,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "UAT Portal — User Acceptance Testing, without spreadsheets" },
-      { name: "description", content: "Plan, run and sign off user acceptance testing with clear, link-based test execution." },
+      {
+        name: "description",
+        content:
+          "Plan, run and sign off user acceptance testing with clear, link-based test execution.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "UAT Portal" },
-      { property: "og:description", content: "Plan, run and sign off user acceptance testing with clear, link-based test execution." },
+      {
+        property: "og:description",
+        content:
+          "Plan, run and sign off user acceptance testing with clear, link-based test execution.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -136,7 +144,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <BrandingProvider>
-        {isPortal ? <Outlet /> : (
+        {isPortal ? (
+          <Outlet />
+        ) : (
           <AppShell>
             <Outlet />
           </AppShell>

@@ -12,5 +12,15 @@ export const Route = createFileRoute("/testers")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <ComingNext title="Testers" description="Invite and track business testers." points={["Invite testers by secure link or account", "Simple one-test-at-a-time tester view", "Workload and activity per tester"]} />,
+  component: () => (
+    <ComingNext
+      title="Testers"
+      description="Invite and track business testers."
+      points={[
+        "Invite testers by secure link or account",
+        "Simple one-test-at-a-time tester view",
+        "Workload and activity per tester",
+      ]}
+    />
+  ),
 });

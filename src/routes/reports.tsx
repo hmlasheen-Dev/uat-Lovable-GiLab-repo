@@ -12,5 +12,11 @@ export const Route = createFileRoute("/reports")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <ComingNext title="Reports" description="Export UAT results for stakeholders." points={["Execution summary by project and suite", "Defect report", "Sign-off report export"]} />,
+  component: () => (
+    <ComingNext
+      title="Reports"
+      description="Export UAT results for stakeholders."
+      points={["Execution summary by project and suite", "Defect report", "Sign-off report export"]}
+    />
+  ),
 });

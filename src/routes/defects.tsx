@@ -12,5 +12,15 @@ export const Route = createFileRoute("/defects")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <ComingNext title="Defects" description="Review failures and track resolution." points={["Failed executions with screenshot evidence", "Defect status workflow", "Resolution comments from the technical team"]} />,
+  component: () => (
+    <ComingNext
+      title="Defects"
+      description="Review failures and track resolution."
+      points={[
+        "Failed executions with screenshot evidence",
+        "Defect status workflow",
+        "Resolution comments from the technical team",
+      ]}
+    />
+  ),
 });
